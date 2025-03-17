@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkApplicationWindow" id="window">
+    <property name="title">Notepad+-</property>
+    <property name="default-width">300</property>
+    <property name="default-height">300</property>
+  </object>
+</interface>
