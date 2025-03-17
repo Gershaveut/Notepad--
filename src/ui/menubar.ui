@@ -8,7 +8,8 @@
           <attribute name="label">New</attribute>
         </item>
         <item>
-          <attribute name="label">Open...</attribute>
+	  <attribute name="label">Open...</attribute>
+          <attribute name="action">app.open</attribute>
 	</item>
 	<item>
           <attribute name="label">Save</attribute>
