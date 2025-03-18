@@ -15,7 +15,8 @@
           <attribute name="label">Save</attribute>
 	</item>
 	<item>
-          <attribute name="label">Save as...</attribute>
+	  <attribute name="label">Save as...</attribute>
+          <attribute name="action">app.save</attribute>
 	</item>
 	<item>
           <attribute name="label">Exit</attribute>

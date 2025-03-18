@@ -21,11 +21,42 @@ static void on_open_responce(GObject *source, GAsyncResult *result, gpointer use
   }
 }
 
+static void on_save_responce(GObject *source, GAsyncResult *result, gpointer user_data)
+{
+  GFile *file = gtk_file_dialog_save_finish(GTK_FILE_DIALOG(source), result, NULL);
+
+  if (file != NULL)
+  {
+   GtkTextBuffer *buffer = gtk_text_view_get_buffer(app_text_view);
+   GtkTextIter start;
+   GtkTextIter end;
+
+   gtk_text_buffer_get_start_iter(buffer, &start);
+   gtk_text_buffer_get_end_iter(buffer, &end);
+
+   char *text = gtk_text_buffer_get_text(buffer, &start, &end, FALSE);
+
+   if (text == NULL)
+     return;
+
+   GBytes *bytes = g_bytes_new_take(text, strlen (text));
+
+   g_file_replace_contents_bytes_async(file, bytes, NULL, FALSE, G_FILE_CREATE_NONE, NULL, NULL, user_data);
+  }
+}
+
 static void open_file()
 {
   GtkFileDialog *file_dialog = gtk_file_dialog_new();
 
-  gtk_file_dialog_open(file_dialog, app_window, NULL, on_open_responce, NULL); 
+  gtk_file_dialog_open(file_dialog, app_window, NULL, on_open_responce, app_window); 
+}
+
+static void save_file() 
+{
+  GtkFileDialog *file_dialog = gtk_file_dialog_new();
+
+  gtk_file_dialog_save(file_dialog, app_window, NULL, on_save_responce, app_window);
 }
 
 static void create_menubar(GtkApplication *app)
@@ -42,6 +73,10 @@ static void create_menubar(GtkApplication *app)
   GSimpleAction *open_action = g_simple_action_new("open", NULL);
   g_signal_connect(G_OBJECT(open_action), "activate", G_CALLBACK(open_file), app_window);
   g_action_map_add_action(G_ACTION_MAP(actionGroup), G_ACTION(open_action));
+
+  GSimpleAction *save_action = g_simple_action_new("save", NULL);
+  g_signal_connect(G_OBJECT(save_action), "activate", G_CALLBACK(save_file), app_window);
+  g_action_map_add_action(G_ACTION_MAP(actionGroup), G_ACTION(save_action));
 
   g_object_unref(builder_menu);
 }
